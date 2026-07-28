@@ -2,14 +2,6 @@
 
 `Azure Storage + Document Intelligence + Function App +  Cosmos DB`
 
-Costa Rica
-
-[![GitHub](https://img.shields.io/badge/--181717?logo=github&logoColor=ffffff)](https://github.com/) [Cloud2BR OSS - Learning Hub](https://github.com/Cloud2BR-MSFTLearningHub)
-
-Last updated: 2025-10-29
-
-----------
-
 > `How we move from basic coding all the way to AI agents?`
 
 
@@ -30,29 +22,29 @@ flowchart LR
     D:::step
 ```
 
-<details>
+<details markdown="1">
 <summary><b> More details about it here </b> (Click to expand)</summary>
-  
-> - We all `start with scripting`, no matter the language, it’s the first step. `Simple/complex instructions, written line by line`, to get something done
-> - Then comes `machine learning`. At this stage, we’re not reinventing the math, we’re `leveraging powerful packages built on deep statistical and mathematical foundations.` These tools let us `automate smarter processes, like reviewing claims with predictive analytics. You’re not just coding anymore; you’re building systems that learn and adapt.`
-> - `LLMs`. This is what most people mean when they say `AI.` Think of `yourself as the architect, and the LLM as your strategic engine. You can plug into it via an API, a key, or through integrated services. It’s not just about automation, it’s about reasoning, understanding, and generating human-like responses.`
-> - And finally, `agents`. These are LLMs with the `ability to act`. They don’t just respond, `they take initiative. They can create code, trigger workflows, make decisions, interact with tools, with other agents. It’s where intelligence meets execution`
+
+> - We all `start with scripting`, no matter the language, itâ€™s the first step. `Simple/complex instructions, written line by line`, to get something done
+> - Then comes `machine learning`. At this stage, weâ€™re not reinventing the math, weâ€™re `leveraging powerful packages built on deep statistical and mathematical foundations.` These tools let us `automate smarter processes, like reviewing claims with predictive analytics. Youâ€™re not just coding anymore; youâ€™re building systems that learn and adapt.`
+> - `LLMs`. This is what most people mean when they say `AI.` Think of `yourself as the architect, and the LLM as your strategic engine. You can plug into it via an API, a key, or through integrated services. Itâ€™s not just about automation, itâ€™s about reasoning, understanding, and generating human-like responses.`
+> - And finally, `agents`. These are LLMs with the `ability to act`. They donâ€™t just respond, `they take initiative. They can create code, trigger workflows, make decisions, interact with tools, with other agents. Itâ€™s where intelligence meets execution`
 
 </details>
 
-> [!NOTE]
-> A landing zone is a general `cloud framework that sets up the core structure for all workloads`. Each use case (like an app, data pipeline, or API) then builds on top of this framework, using the `same environments (Dev → Test → UAT → Prod) and CI/CD pipelines to move code safely into production.` It’s general by design, but `applied per use case.`
+!!! note "Landing zone"
+    A landing zone is a general `cloud framework that sets up the core structure for all workloads`. Each use case, such as an app, data pipeline, or API, builds on this framework using the same environments (Dev â†’ Test â†’ UAT â†’ Prod) and CI/CD pipelines to move code safely into production. It is general by design, but applied per use case.
 
-> [!IMPORTANT]
-> This example is based on a `public network site and is intended for demonstration purposes only`. It showcases how several Azure resources can work together to achieve the desired result. Consider the section below about [Important Considerations for Production Environment](#important-considerations-for-production-environment). Please note that `these demos are intended as a guide and are based on my personal experiences. For official guidance, support, or more detailed information, please refer to Microsoft's official documentation or contact Microsoft directly`: [Microsoft Sales and Support](https://support.microsoft.com/contactus?ContactUsExperienceEntryPointAssetId=S.HP.SMC-HOME)
+!!! warning "Demo scope"
+    This example uses public networking and is intended for demonstration purposes only. Review [Important Considerations for Production Environment](#important-considerations-for-production-environment) before adapting it. The guidance is based on personal experience; for official support, use [Microsoft Sales and Support](https://support.microsoft.com/contactus?ContactUsExperienceEntryPointAssetId=S.HP.SMC-HOME).
 
-<details>
+<details markdown="1">
 <summary><b>List of References</b> (Click to expand)</summary>
 
 - [Power Apps pricing](https://www.microsoft.com/en-us/power-platform/products/power-apps/)
 - [Create a Fabric data agent (preview)](https://learn.microsoft.com/en-us/fabric/data-science/how-to-create-data-agent) `enables users to interact with data stored in lakehouses, warehouses, Power BI semantic models, and KQL databases using natural language queries`. Key prerequisites include having a paid Fabric capacity, enabling specific tenant settings, and ensuring data sources are accessible.
   - To create a data agent, users navigate to their workspace, select the data agent option, and configure it by adding `up to five data sources`. Users can ask questions in plain English, and the system translates these into structured queries (SQL, DAX, KQL) to retrieve data. The document outlines the process for creating, configuring, and sharing the data agent, including providing instructions and example queries to enhance performance.
-  - The data agent operates under the user’s Microsoft Entra ID permissions, ensuring secure access to data. `It does not support complex reasoning or advanced analytics, focusing instead on retrieving structured data based on user queries`. Users can publish their data agent for colleagues to use after testing its performance. We can extend this with [Extend your agent with Model Context Protocol](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp) allows users to connect to existing knowledge servers and data sources, providing access to resources, tools, and predefined prompts for specific tasks.
+  - The data agent operates under the userâ€™s Microsoft Entra ID permissions, ensuring secure access to data. `It does not support complex reasoning or advanced analytics, focusing instead on retrieving structured data based on user queries`. Users can publish their data agent for colleagues to use after testing its performance. We can extend this with [Extend your agent with Model Context Protocol](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp) allows users to connect to existing knowledge servers and data sources, providing access to resources, tools, and predefined prompts for specific tasks.
 
       <img width="1898" height="995" alt="image" src="https://github.com/user-attachments/assets/3845e948-71be-4ce2-9eb6-94e52e51acde" />
 
@@ -76,12 +68,12 @@ flowchart LR
     | **Execution (With UI)**      | - Upload files via web interface<br>- Edit system and user prompts<br>- Click "Start Workflow" to trigger pipeline<br>- View success/failure messages and job status                                     |
     | **Monitoring & Troubleshooting** | - Use Log Stream for real-time logs<br>- Use Log Analytics Workspace to query exceptions and performance metrics<br>- Use SSH console in Development Tools to inspect deployment logs and file system |
     | **Pre-Requisites**           | - Azure CLI<br>- Azure Developer CLI (azd)<br>- Node.js 18.x.x<br>- npm 9.x.x<br>- Python 3.11                                                                                                             |
-    | **License**                  | MIT License – Free to use, modify, and distribute with attribution. No warranty provided.                                                                                                                  |
+    | **License**                  | MIT License â€“ Free to use, modify, and distribute with attribution. No warranty provided.                                                                                                                  |
 
     <img width="835" height="535" alt="image" src="https://github.com/user-attachments/assets/61dbac57-f635-4dd6-9292-50e51823a8c4" />
-    
-    > Data flow: 
-    
+
+    > Data flow:
+
     <img width="930" height="620" alt="image" src="https://github.com/user-attachments/assets/2f01a07b-71cd-4ee9-b316-c0a2273d01b2" />
 
     > ZTA:
@@ -113,7 +105,7 @@ flowchart LR
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><b>Table of Content</b> (Click to expand)</summary>
 
 - [Important Considerations for Production Environment](#important-considerations-for-production-environment)
@@ -146,14 +138,14 @@ flowchart LR
 >
 > 1. Upload your PDFs to an Azure Blob Storage container. <br/>
 > 2. An Azure Function is triggered by the upload, which calls the Azure Document Intelligence API to analyze the PDFs.  <br/>
-> 3. The extracted data is parsed and subsequently stored in a Cosmos DB database, ensuring a seamless and automated workflow from document upload to data storage. 
+> 3. The extracted data is parsed and subsequently stored in a Cosmos DB database, ensuring a seamless and automated workflow from document upload to data storage.
 
-> [!NOTE]
-> Advantages of Document Intelligence for organizations handling with large volumes of documents: <br/>
->
-> - Utilizes natural language processing, computer vision, deep learning, and machine learning. <br/>
-> - Handles structured, semi-structured, and unstructured documents. <br/>
-> - Automates the extraction and transformation of data into usable formats like JSON or CSV
+!!! note "Document Intelligence advantages"
+    For organizations handling large document volumes, Document Intelligence:
+
+    - Uses natural language processing, computer vision, deep learning, and machine learning.
+    - Handles structured, semi-structured, and unstructured documents.
+    - Automates extraction and transformation of data into formats such as JSON or CSV.
 
 <div align="center">
   <img src="https://github.com/user-attachments/assets/21ec5d04-1c9b-4273-ad98-7b46186de78e" alt="Centered Image" style="border: 2px solid #4CAF50; border-radius: 5px; padding: 5px;"/>
@@ -161,14 +153,14 @@ flowchart LR
 
 ## Important Considerations for Production Environment
 
-<details>
+<details markdown="1">
   <summary>Private Network Configuration</summary>
 
  > For enhanced security, consider configuring your Azure resources to operate within a private network. This can be achieved using Azure Virtual Network (VNet) to isolate your resources and control inbound and outbound traffic. Implementing private endpoints for services like Azure Blob Storage and Azure Functions can further secure your data by restricting access to your VNet.
 
 </details>
 
-<details>
+<details markdown="1">
   <summary>Security</summary>
 
   > Ensure that you implement appropriate security measures when deploying this solution in a production environment. This includes: <br/>
@@ -179,7 +171,7 @@ flowchart LR
 
 </details>
 
-<details>
+<details markdown="1">
   <summary>Scalability</summary>
 
   > While this example provides a basic setup, you may need to scale the resources based on your specific requirements. Azure services offer various scaling options to handle increased workloads. Consider using: <br/>
@@ -189,27 +181,27 @@ flowchart LR
 
 </details>
 
-<details>
+<details markdown="1">
   <summary>Cost Management</summary>
 
   > Monitor and manage the costs associated with your Azure resources. Use Azure Cost Management and Billing to track usage and optimize resource allocation.
 
 </details>
 
-<details>
+<details markdown="1">
   <summary>Compliance</summary>
 
   > Ensure that your deployment complies with relevant regulations and standards. Use Azure Policy to enforce compliance and governance policies across your resources.
 </details>
 
-<details>
+<details markdown="1">
   <summary>Disaster Recovery</summary>
-   
+
 > Implement a disaster recovery plan to ensure business continuity in case of failures. Use Azure Site Recovery and backup solutions to protect your data and applications.
 
 </details>
 
-## Overview 
+## Overview
 
 > `Azure Document Intelligence`, formerly known as **Form Recognizer**, is a powerful AI service that extracts structured data from documents. It `uses machine learning models to analyze and process various types of documents, such as invoices, receipts, business cards`, and more.
 
@@ -219,29 +211,22 @@ flowchart LR
 | **Custom Models** | - **Training**: You can train custom models using labeled data. This involves uploading a set of documents and manually labeling the fields you want to extract.<br/>- **Model Management**: Manage versions of your custom models, retrain them with new data, and evaluate their performance. |
 | **APIs and SDKs** | - **REST API**: Provides endpoints for analyzing documents, managing models, and retrieving results.<br/>- **SDKs**: Available in multiple languages (e.g., Python, C#, JavaScript) to simplify integration into your applications. |
 
-> [!IMPORTANT]
-> Regarding `Networking`, this example will cover `Public access configuration`, and `system-managed identity`. However, please ensure you `review your privacy requirements and adjust network and access settings as necessary for your specific case`.
+!!! warning "Networking and access"
+    This example uses public access and a system-assigned managed identity. Review privacy requirements and adjust networking and access controls for your environment.
 
-## Function App Hosting Options 
+## Function App Hosting Options
 
 > In the context of Azure Function Apps, a `hosting option refers to the plan you choose to run your function app`. This choice affects how your function app is scaled, the resources available to each function app instance, and the support for advanced functionalities like virtual network connectivity and container support.
 
-> [!TIP]  
->
-> - `Scale to Zero`: Indicates whether the service can automatically scale down to zero instances when idle.  
->   - **IDLE** stands for:  
->     - **I** – Inactive  
->     - **D** – During  
->     - **L** – Low  
->     - **E** – Engagement  
->   - In other words, when the application is not actively handling requests or events (it's in a low-activity or paused state).
-> - `Scale Behavior`: Describes how the service scales (e.g., `event-driven`, `dedicated`, or `containerized`).  
-> - `Virtual Networking`: Whether the service supports integration with virtual networks for secure communication.  
-> - `Dedicated Compute & Reserved Cold Start`: Availability of always-on compute to avoid cold starts and ensure low latency.  
-> - `Max Scale Out (Instances)`: Maximum number of instances the service can scale out to.  
-> - `Example AI Use Cases`: Real-world scenarios where each plan excels.
+!!! tip "Hosting option terms"
+    - `Scale to Zero`: Whether the service can automatically scale to zero instances while idle.
+    - `Scale Behavior`: How the service scales, such as `event-driven`, `dedicated`, or `containerized`.
+    - `Virtual Networking`: Support for secure virtual-network integration.
+    - `Dedicated Compute & Reserved Cold Start`: Availability of always-on compute to reduce cold starts.
+    - `Max Scale Out (Instances)`: The maximum number of instances that can run.
+    - `Example AI Use Cases`: Workloads for which the hosting plan is well suited.
 
-<details>
+<details markdown="1">
 <summary><strong>Flex Consumption</strong></summary>
 
 | Feature | Description |
@@ -255,7 +240,7 @@ flowchart LR
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>Consumption</strong></summary>
 
 | Feature | Description |
@@ -269,7 +254,7 @@ flowchart LR
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>Functions Premium</strong></summary>
 
 | Feature | Description |
@@ -283,7 +268,7 @@ flowchart LR
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>App Service</strong></summary>
 
 | Feature | Description |
@@ -297,7 +282,7 @@ flowchart LR
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>Container Apps Env.</strong></summary>
 
 | Feature | Description |
@@ -319,15 +304,15 @@ flowchart LR
   - [Terraform is installed on your local machine](https://developer.hashicorp.com/terraform/tutorials/azure-get-started/install-cli#install-terraform).
   - [Install the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) to work with both Terraform and Azure commands.
 
-## Where to start? 
+## Where to start?
 
 > Please follow as described below:
 
 - If you're choosing the `Infrastructure via Azure Portal`, please start [here with Set Up Your Azure Environment](#step-1-set-up-your-azure-environment) section.
 - If you're choosing the `Infrastructure via Terraform` approach:
-    1. Please follow the [Terraform guide](./terraform-infrastructure/) to deploy the necessary Azure resources for the workshop.
+    1. Please follow the [Terraform guide](deployment/terraform.md) to deploy the necessary Azure resources for the workshop.
     2. Next, follow each [section](#step-1-set-up-your-azure-environment) to understand the process, as this method `skips the creation of each resource` manually. Proceed with the configuration from [Configure/Validate the Environment variables](#configurevalidate-the-environment-variables).
-       
+
 ## Step 1: Set Up Your Azure Environment
 
 > An Azure `Resource Group` is a `container that holds related resources for an Azure solution`.
@@ -410,7 +395,7 @@ Within the Storage Account, create a Blob Container to store your PDFs.
 - In the Azure portal, navigate to your **Resource Group**.
 - Click **+ Create**.
 - Search for `Cosmos DB`, click on `Create`:
-  
+
    <img width="550" alt="image" src="https://github.com/user-attachments/assets/ecdb9a17-5623-4dc0-a607-92448950b7a0">
 
 - Choose your desired API type, for this will be using `Azure Cosmos DB for NoSQL`. This option supports a SQL-like query language, which is familiar and powerful for querying and analyzing your invoice data. It also integrates well with various client libraries, making development easier and more flexible.
@@ -480,7 +465,7 @@ Within the Storage Account, create a Blob Container to store your PDFs.
 
       <img width="550" alt="image" src="https://github.com/user-attachments/assets/d3559dc5-dbcb-44e6-b56d-d097d1719576">
 
-  - Under `Overview`, click on `Go to Document Intelligence Studio`: 
+  - Under `Overview`, click on `Go to Document Intelligence Studio`:
 
       <img width="550" alt="image" src="https://github.com/user-attachments/assets/286545a3-574d-48d4-80de-66a58e5b5405">
 
@@ -494,7 +479,7 @@ Within the Storage Account, create a Blob Container to store your PDFs.
 
 - **Analyze Document**:
   - Upload your PDF document to the Form Recognizer Studio.
-     
+
       <img width="550" alt="image" src="https://github.com/user-attachments/assets/575cb5d1-8e3b-4855-8f15-246ee1ea13b8">
 
   - Click on `Run analysis`, the prebuilt model will automatically extract fields such as invoice ID, date, vendor information, line items, and totals.
@@ -505,7 +490,7 @@ Within the Storage Account, create a Blob Container to store your PDFs.
 
       <img width="550" alt="image" src="https://github.com/user-attachments/assets/a945bd72-ea1c-4d33-9699-f9257a2ceffa">
 
-  #### Training Custom Models (optional/if needed)
+#### Training Custom Models (optional/if needed)
 
 - **Prepare Training Data**:
   - Collect a set of sample documents similar to your PDF example.
@@ -520,7 +505,7 @@ Within the Storage Account, create a Blob Container to store your PDFs.
 
   - For this example we'll be using the system assigned identity to do that. Under `Identy` within your `Document Intelligence Account`, change the status to `On`, and click on `Save`:
 
-      > A system assigned managed identity is restricted to `one per resource and is tied to the lifecycle of this resource`. `You can grant permissions to the managed identity by using Azure role-based access control (Azure RBAC). The managed identity is authenticated with Microsoft Entra ID, so you don’t have to store any credentials in code`.
+      > A system assigned managed identity is restricted to `one per resource and is tied to the lifecycle of this resource`. `You can grant permissions to the managed identity by using Azure role-based access control (Azure RBAC). The managed identity is authenticated with Microsoft Entra ID, so you donâ€™t have to store any credentials in code`.
 
      <img width="550" alt="image" src="https://github.com/user-attachments/assets/4be26e42-b9d4-4f04-ae5e-e8e6babd9366">
 
@@ -549,7 +534,7 @@ Within the Storage Account, create a Blob Container to store your PDFs.
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/f15a9908-8710-4a3e-a457-8d557c8f2f48">
 
 - You can also `Auto label` if it's required:
-      
+
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/8552060b-f241-4d06-9a51-98b3b2171c08">
 
 - **Test the Model**:
@@ -573,7 +558,7 @@ Within the Storage Account, create a Blob Container to store your PDFs.
      <img width="550" alt="image" src="https://github.com/user-attachments/assets/7c5ce746-06b7-4dd8-992f-edc597ea6c27">
 
 - Choose a `hosting option`; for this example, we will use `Functions Premium`. Click [here for a quick overview of hosting options](#function-app-hosting-options):
-        
+
      <img width="550" alt="image" src="https://github.com/user-attachments/assets/11fabed8-1219-4090-9ba8-a79a41f2830a">
 
 - Enter a name for the Function App (e.g., `ContosoFAaiDocIntellig`).
@@ -586,9 +571,8 @@ Within the Storage Account, create a Blob Container to store your PDFs.
 
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/002620d0-4040-4289-ad56-3e5d4d6ff3c7">
 
- > [!IMPORTANT]
- > This example is using system-assigned managed identity to assign RBACs (Role-based Access Control).
- > <img width="550" alt="image" src="https://github.com/user-attachments/assets/46fe06d4-d978-4743-801d-59c197fa4717">
+!!! note "Managed identity and RBAC"
+    This example uses a system-assigned managed identity for role-based access control (RBAC).
 
 - Please assign the `Storage Blob Data Contributor` and `Storage File Data SMB Share Contributor` roles to the `Function App` within the `Storage Account` related to the runtime (the one created with the function app).
 
@@ -613,7 +597,7 @@ Within the Storage Account, create a Blob Container to store your PDFs.
 
 > Steps to assing it:
 
-1. **Open Azure CLI**: Go to the [Azure portal](portal.azure.com) and click on the icon for the Azure CLI.
+1. **Open Azure CLI**: Go to the [Azure portal](https://portal.azure.com) and click on the icon for the Azure CLI.
 
      <img width="550" alt="image" src="https://github.com/user-attachments/assets/b2643d9a-7364-454a-bb24-f16270e99d92">
 
@@ -624,9 +608,9 @@ Within the Storage Account, create a Blob Container to store your PDFs.
          --resource-group "<your-resource-group>" \
          --account-name "<your-account-name>"
      ```
-    
+
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/4c19d70e-d525-4c15-bb0e-518f50f61b37">
-    
+
 3. **Get Cosmos DB Account ID**: Run this command to get the ID of your Cosmos DB account. Record the value of the `id` property as it is required for the next step.
 
      ```powershell
@@ -634,21 +618,21 @@ Within the Storage Account, create a Blob Container to store your PDFs.
      ```
 
      Example output:
-    
+
      ```json
-    {                                                               
+    {
       "id": "/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/Microsoft.DocumentDB/databaseAccounts/{cosmos-account-name}"
-    }     
+    }
      ```
-    
+
      <img width="750" alt="image" src="https://github.com/user-attachments/assets/f3426130-2de5-46a0-96f0-4c6e15e57975">
 
 4. **Assign the Role**: Assign the new role using `az cosmosdb sql role assignment create`. Use the previously recorded role definition ID for the `--role-definition-id` argument, the unique identifier for your identity for the `--principal-id` argument, and your `account's ID and the Function App` for the `--scope` argument. You need to do this for both the Function App to read metadata from Cosmos DB and your ID to access and view the information.
 
      > You can extract the `principal-id`, from `Identity` of the `Function App`:
-    
+
       <img width="550" alt="image" src="https://github.com/user-attachments/assets/b54f046f-ecc7-4434-80ce-e49a0abeca66">
-    
+
      ```powershell
      az cosmosdb sql role assignment create \
          --resource-group "<your-resource-group>" \
@@ -659,13 +643,13 @@ Within the Storage Account, create a Blob Container to store your PDFs.
      ```
 
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/72e1e4f9-9228-4ec0-aade-20ad4aaa1f4f">
-    
+
     > After a few minutes, you will see something like this:
-    
+
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/5caea3b9-3e4d-4791-8376-fda4547547bd">
 
 6. **Verify Role Assignment**: Use `az cosmosdb sql role assignment list` to list all role assignments for your Azure Cosmos DB for NoSQL account. Review the output to ensure your role assignment was created.
-    
+
      ```powershell
      az cosmosdb sql role assignment list \
          --resource-group "<your-resource-group>" \
@@ -678,16 +662,16 @@ Within the Storage Account, create a Blob Container to store your PDFs.
 
 - Under `Settings`, go to `Environment variables`. And `+ Add` the following variables:
 
-  - `COSMOS_DB_ENDPOINT`: Your Cosmos DB account endpoint 🡢 `Review the existence of this, if not create it`
-  - `COSMOS_DB_KEY`: Your Cosmos DB account key 🡢 `Review the existence of this, if not create it`
-  - `COSMOS_DB_CONNECTION_STRING`: Your Cosmos DB connection string 🡢 `Review the existence of this, if not create it`
-  - `invoicecontosostorage_STORAGE`: Your Storage Account connection string 🡢 `Review the existence of this, if not create it`
-  - `FORM_RECOGNIZER_ENDPOINT`: For example: `https://<your-form-recognizer-endpoint>.cognitiveservices.azure.com/` 🡢 `Review the existence of this, if not create it`
-  - `FORM_RECOGNIZER_KEY`: Your Documment Intelligence Key (Form Recognizer). 🡢
-  - `FUNCTIONS_EXTENSION_VERSION`: `~4` 🡢 `Review the existence of this, if not create it`
-  - `WEBSITE_RUN_FROM_PACKAGE`: `1` 🡢 `Review the existence of this, if not create it`
-  - `FUNCTIONS_WORKER_RUNTIME`: `python` 🡢 `Review the existence of this, if not create it`
-  - `FUNCTIONS_NODE_BLOCK_ON_ENTRY_POINT_ERROR`: `true` (This setting ensures that all entry point errors are visible in your application insights logs). 🡢 `Review the existence of this, if not create it`
+  - `COSMOS_DB_ENDPOINT`: Your Cosmos DB account endpoint ðŸ¡¢ `Review the existence of this, if not create it`
+  - `COSMOS_DB_KEY`: Your Cosmos DB account key ðŸ¡¢ `Review the existence of this, if not create it`
+  - `COSMOS_DB_CONNECTION_STRING`: Your Cosmos DB connection string ðŸ¡¢ `Review the existence of this, if not create it`
+  - `invoicecontosostorage_STORAGE`: Your Storage Account connection string ðŸ¡¢ `Review the existence of this, if not create it`
+  - `FORM_RECOGNIZER_ENDPOINT`: For example: `https://<your-form-recognizer-endpoint>.cognitiveservices.azure.com/` ðŸ¡¢ `Review the existence of this, if not create it`
+  - `FORM_RECOGNIZER_KEY`: Your Documment Intelligence Key (Form Recognizer). ðŸ¡¢
+  - `FUNCTIONS_EXTENSION_VERSION`: `~4` ðŸ¡¢ `Review the existence of this, if not create it`
+  - `WEBSITE_RUN_FROM_PACKAGE`: `1` ðŸ¡¢ `Review the existence of this, if not create it`
+  - `FUNCTIONS_WORKER_RUNTIME`: `python` ðŸ¡¢ `Review the existence of this, if not create it`
+  - `FUNCTIONS_NODE_BLOCK_ON_ENTRY_POINT_ERROR`: `true` (This setting ensures that all entry point errors are visible in your application insights logs). ðŸ¡¢ `Review the existence of this, if not create it`
 
       <img width="550" alt="image" src="https://github.com/user-attachments/assets/31d813e7-38ba-46ff-9e4b-d091ae02706a">
 
@@ -698,14 +682,14 @@ Within the Storage Account, create a Blob Container to store your PDFs.
       <img width="550" alt="image" src="https://github.com/user-attachments/assets/ec5d60f3-5136-489d-8796-474b7250865d">
 
   - Click on `Apply` to save your configuration.
-    
+
       <img width="550" alt="image" src="https://github.com/user-attachments/assets/437b44bb-7735-4d17-ae49-e211eca64887">
 
 ### Develop the Function
 
 - You need to install [VSCode](https://code.visualstudio.com/download)
 - Install python from Microsoft store:
-    
+
      <img width="550" alt="image" src="https://github.com/user-attachments/assets/30f00c27-da0d-400f-9b98-817fd3e03b1c">
 
 - Open VSCode, and install some extensions: `python`, and `Azure Tools`.
@@ -727,7 +711,7 @@ Within the Storage Account, create a Blob Container to store your PDFs.
    <img width="550" alt="image" src="https://github.com/user-attachments/assets/2fb19a1e-bb2d-47e5-a56e-8dc8a708647a">
 
 - Select the model version, for this example let's use `v2`:
-  
+
    <img width="550" alt="image" src="https://github.com/user-attachments/assets/fd46ee93-d788-463d-8b28-dbf2487e9a7f">
 
 - For the python interpreter, let's use the one installed via `Microsoft Store`:
@@ -750,7 +734,7 @@ Within the Storage Account, create a Blob Container to store your PDFs.
 
   <img width="550" alt="image" src="https://github.com/user-attachments/assets/07c211d6-eda0-442b-b428-cdaed2bf12ac">
 
-- Choose `Azure Storage Account for remote storage`, and select one. I'll be using the `invoicecontosostorage`. 
+- Choose `Azure Storage Account for remote storage`, and select one. I'll be using the `invoicecontosostorage`.
 
   <img width="550" alt="image" src="https://github.com/user-attachments/assets/3b5865fc-3e84-4582-8f06-cb5675d393f0">
 
@@ -782,179 +766,179 @@ Within the Storage Account, create a Blob Container to store your PDFs.
       | Template Blob Trigger | Function Code updated |
       | --- | --- |
       |   <img width="550" alt="image" src="https://github.com/user-attachments/assets/07a7b285-eed2-4b42-bb1f-e41e8eafd273"> |  <img width="550" alt="image" src="https://github.com/user-attachments/assets/d364591b-817e-4f36-8c50-7de187c32a1e">|
-      
-      <details>
-      <summary><b>Function Code </b> (Click to expand)</summary>
 
-     ```python
-      import logging
-      import azure.functions as func
-      from azure.ai.formrecognizer import DocumentAnalysisClient
-      from azure.core.credentials import AzureKeyCredential
-      from azure.cosmos import CosmosClient, PartitionKey, exceptions
-      from azure.identity import DefaultAzureCredential
-      import os
-      import uuid
-      
-      app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
-      
-      ## DEFINITIONS 
-      def initialize_form_recognizer_client():
-          endpoint = os.getenv("FORM_RECOGNIZER_ENDPOINT")
-          key = os.getenv("FORM_RECOGNIZER_KEY")
-          if not isinstance(key, str):
-              raise ValueError("FORM_RECOGNIZER_KEY must be a string")
-          logging.info(f"Form Recognizer endpoint: {endpoint}")
-          return DocumentAnalysisClient(endpoint=endpoint, credential=AzureKeyCredential(key))
-      
-      def read_pdf_content(myblob):
-          logging.info(f"Reading PDF content from blob: {myblob.name}")
-          return myblob.read()
-      
-      def analyze_pdf(form_recognizer_client, pdf_bytes):
-          logging.info("Starting PDF analysis.")
-          poller = form_recognizer_client.begin_analyze_document(
-              model_id="prebuilt-invoice",
-              document=pdf_bytes
-          )
-          logging.info("PDF analysis in progress.")
-          return poller.result()
-      
-      def extract_invoice_data(result):
-          logging.info("Extracting invoice data from analysis result.")
-          invoice_data = {
-              "id": str(uuid.uuid4()),
-              "customer_name": "",
-              "customer_email": "",
-              "customer_address": "",
-              "company_name": "",
-              "company_phone": "",
-              "company_address": "",
-              "rentals": []
-          }
-      
-          def serialize_field(field):
-              if field:
-                  return str(field.value)  # Convert to string
-              return ""
-          
-          for document in result.documents:
-              fields = document.fields
-              invoice_data["customer_name"] = serialize_field(fields.get("CustomerName"))
-              invoice_data["customer_email"] = serialize_field(fields.get("CustomerEmail"))
-              invoice_data["customer_address"] = serialize_field(fields.get("CustomerAddress"))
-              invoice_data["company_name"] = serialize_field(fields.get("VendorName"))
-              invoice_data["company_phone"] = serialize_field(fields.get("VendorPhoneNumber"))
-              invoice_data["company_address"] = serialize_field(fields.get("VendorAddress"))
-      
-              items = fields.get("Items").value if fields.get("Items") else []
-              for item in items:
-                  item_value = item.value if item.value else {}
-                  rental = {
-                      "rental_date": serialize_field(item_value.get("Date")),
-                      "title": serialize_field(item_value.get("Description")),
-                      "description": serialize_field(item_value.get("Description")),
-                      "quantity": serialize_field(item_value.get("Quantity")),
-                      "total_price": serialize_field(item_value.get("TotalPrice"))
-                  }
-                  invoice_data["rentals"].append(rental)
-      
-          logging.info(f"Successfully extracted invoice data: {invoice_data}")
-          return invoice_data
-      
-      def save_invoice_data_to_cosmos(invoice_data):
-          try:
-              endpoint = os.getenv("COSMOS_DB_ENDPOINT")
-              key = os.getenv("COSMOS_DB_KEY")
-              aad_credentials = DefaultAzureCredential()
-              client = CosmosClient(endpoint, credential=aad_credentials, consistency_level='Session')
-              logging.info("Successfully connected to Cosmos DB using AAD default credential")
-          except Exception as e:
-              logging.error(f"Error connecting to Cosmos DB: {e}")
-              return
-          
-          database_name = "ContosoDBDocIntellig"
-          container_name = "Invoices"
-      
-          
-          try: # Check if the database exists
-              # If the database does not exist, create it
-              database = client.create_database_if_not_exists(database_name)
-              logging.info(f"Database '{database_name}' does not exist. Creating it.")
-          except exceptions.CosmosResourceExistsError: # If error get name, keep going 
-              database = client.get_database_client(database_name)
-              logging.info(f"Database '{database_name}' already exists.")
-      
-          database.read()
-          logging.info(f"Reading into '{database_name}' DB")
-      
-          try: # Check if the container exists
-              # If the container does not exist, create it
-              container = database.create_container(
-                  id=container_name,
-                  partition_key=PartitionKey(path="/transactionId"),
-                  offer_throughput=400
-              )
-              logging.info(f"Container '{container_name}' does not exist. Creating it.")
-          except exceptions.CosmosResourceExistsError:
-              container = database.get_container_client(container_name)
-              logging.info(f"Container '{container_name}' already exists.")
-          except exceptions.CosmosHttpResponseError:
-              raise
-      
-          container.read()
-          logging.info(f"Reading into '{container}' container")
-      
-          try:
-              response = container.upsert_item(invoice_data)
-              logging.info(f"Saved processed invoice data to Cosmos DB: {response}")
-          except Exception as e:
-              logging.error(f"Error inserting item into Cosmos DB: {e}")
-      
-      ## MAIN 
-      @app.blob_trigger(arg_name="myblob", path="pdfinvoices/{name}",
-                        connection="invoicecontosostorage_STORAGE")
-      def BlobTriggerContosoPDFInvoicesDocIntelligence(myblob: func.InputStream):
-          logging.info(f"Python blob trigger function processed blob\n"
-                       f"Name: {myblob.name}\n"
-                       f"Blob Size: {myblob.length} bytes")
-      
-          try:
-              form_recognizer_client = initialize_form_recognizer_client()
-              pdf_bytes = read_pdf_content(myblob)
-              logging.info("Successfully read PDF content from blob.")
-          except Exception as e:
-              logging.error(f"Error reading PDF: {e}")
-              return
-      
-          try:
-              result = analyze_pdf(form_recognizer_client, pdf_bytes)
-              logging.info("Successfully analyzed PDF using Document Intelligence.")
-          except Exception as e:
-              logging.error(f"Error analyzing PDF: {e}")
-              return
-      
-          try:
-              invoice_data = extract_invoice_data(result)
-              logging.info(f"Extracted invoice data: {invoice_data}")
-          except Exception as e:
-              logging.error(f"Error extracting invoice data: {e}")
-              return
-      
-          try:
-              save_invoice_data_to_cosmos(invoice_data)
-              logging.info("Successfully saved invoice data to Cosmos DB.")
-          except Exception as e:
-              logging.error(f"Error saving invoice data to Cosmos DB: {e}")
-     ```
+<details markdown="1">
+<summary><b>Function Code </b> (Click to expand)</summary>
 
-      </details>
+```python
+import logging
+import azure.functions as func
+from azure.ai.formrecognizer import DocumentAnalysisClient
+from azure.core.credentials import AzureKeyCredential
+from azure.cosmos import CosmosClient, PartitionKey, exceptions
+from azure.identity import DefaultAzureCredential
+import os
+import uuid
+
+app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
+
+## DEFINITIONS
+def initialize_form_recognizer_client():
+    endpoint = os.getenv("FORM_RECOGNIZER_ENDPOINT")
+    key = os.getenv("FORM_RECOGNIZER_KEY")
+    if not isinstance(key, str):
+        raise ValueError("FORM_RECOGNIZER_KEY must be a string")
+    logging.info(f"Form Recognizer endpoint: {endpoint}")
+    return DocumentAnalysisClient(endpoint=endpoint, credential=AzureKeyCredential(key))
+
+def read_pdf_content(myblob):
+    logging.info(f"Reading PDF content from blob: {myblob.name}")
+    return myblob.read()
+
+def analyze_pdf(form_recognizer_client, pdf_bytes):
+    logging.info("Starting PDF analysis.")
+    poller = form_recognizer_client.begin_analyze_document(
+        model_id="prebuilt-invoice",
+        document=pdf_bytes
+    )
+    logging.info("PDF analysis in progress.")
+    return poller.result()
+
+def extract_invoice_data(result):
+    logging.info("Extracting invoice data from analysis result.")
+    invoice_data = {
+        "id": str(uuid.uuid4()),
+        "customer_name": "",
+        "customer_email": "",
+        "customer_address": "",
+        "company_name": "",
+        "company_phone": "",
+        "company_address": "",
+        "rentals": []
+    }
+
+    def serialize_field(field):
+        if field:
+            return str(field.value)  # Convert to string
+        return ""
+
+    for document in result.documents:
+        fields = document.fields
+        invoice_data["customer_name"] = serialize_field(fields.get("CustomerName"))
+        invoice_data["customer_email"] = serialize_field(fields.get("CustomerEmail"))
+        invoice_data["customer_address"] = serialize_field(fields.get("CustomerAddress"))
+        invoice_data["company_name"] = serialize_field(fields.get("VendorName"))
+        invoice_data["company_phone"] = serialize_field(fields.get("VendorPhoneNumber"))
+        invoice_data["company_address"] = serialize_field(fields.get("VendorAddress"))
+
+        items = fields.get("Items").value if fields.get("Items") else []
+        for item in items:
+            item_value = item.value if item.value else {}
+            rental = {
+                "rental_date": serialize_field(item_value.get("Date")),
+                "title": serialize_field(item_value.get("Description")),
+                "description": serialize_field(item_value.get("Description")),
+                "quantity": serialize_field(item_value.get("Quantity")),
+                "total_price": serialize_field(item_value.get("TotalPrice"))
+            }
+            invoice_data["rentals"].append(rental)
+
+    logging.info(f"Successfully extracted invoice data: {invoice_data}")
+    return invoice_data
+
+def save_invoice_data_to_cosmos(invoice_data):
+    try:
+        endpoint = os.getenv("COSMOS_DB_ENDPOINT")
+        key = os.getenv("COSMOS_DB_KEY")
+        aad_credentials = DefaultAzureCredential()
+        client = CosmosClient(endpoint, credential=aad_credentials, consistency_level='Session')
+        logging.info("Successfully connected to Cosmos DB using AAD default credential")
+    except Exception as e:
+        logging.error(f"Error connecting to Cosmos DB: {e}")
+        return
+
+    database_name = "ContosoDBDocIntellig"
+    container_name = "Invoices"
+
+
+    try: # Check if the database exists
+        # If the database does not exist, create it
+        database = client.create_database_if_not_exists(database_name)
+        logging.info(f"Database '{database_name}' does not exist. Creating it.")
+    except exceptions.CosmosResourceExistsError: # If error get name, keep going
+        database = client.get_database_client(database_name)
+        logging.info(f"Database '{database_name}' already exists.")
+
+    database.read()
+    logging.info(f"Reading into '{database_name}' DB")
+
+    try: # Check if the container exists
+        # If the container does not exist, create it
+        container = database.create_container(
+            id=container_name,
+            partition_key=PartitionKey(path="/transactionId"),
+            offer_throughput=400
+        )
+        logging.info(f"Container '{container_name}' does not exist. Creating it.")
+    except exceptions.CosmosResourceExistsError:
+        container = database.get_container_client(container_name)
+        logging.info(f"Container '{container_name}' already exists.")
+    except exceptions.CosmosHttpResponseError:
+        raise
+
+    container.read()
+    logging.info(f"Reading into '{container}' container")
+
+    try:
+        response = container.upsert_item(invoice_data)
+        logging.info(f"Saved processed invoice data to Cosmos DB: {response}")
+    except Exception as e:
+        logging.error(f"Error inserting item into Cosmos DB: {e}")
+
+## MAIN
+@app.blob_trigger(arg_name="myblob", path="pdfinvoices/{name}",
+                  connection="invoicecontosostorage_STORAGE")
+def BlobTriggerContosoPDFInvoicesDocIntelligence(myblob: func.InputStream):
+    logging.info(f"Python blob trigger function processed blob\n"
+                 f"Name: {myblob.name}\n"
+                 f"Blob Size: {myblob.length} bytes")
+
+    try:
+        form_recognizer_client = initialize_form_recognizer_client()
+        pdf_bytes = read_pdf_content(myblob)
+        logging.info("Successfully read PDF content from blob.")
+    except Exception as e:
+        logging.error(f"Error reading PDF: {e}")
+        return
+
+    try:
+        result = analyze_pdf(form_recognizer_client, pdf_bytes)
+        logging.info("Successfully analyzed PDF using Document Intelligence.")
+    except Exception as e:
+        logging.error(f"Error analyzing PDF: {e}")
+        return
+
+    try:
+        invoice_data = extract_invoice_data(result)
+        logging.info(f"Extracted invoice data: {invoice_data}")
+    except Exception as e:
+        logging.error(f"Error extracting invoice data: {e}")
+        return
+
+    try:
+        save_invoice_data_to_cosmos(invoice_data)
+        logging.info("Successfully saved invoice data to Cosmos DB.")
+    except Exception as e:
+        logging.error(f"Error saving invoice data to Cosmos DB: {e}")
+```
+
+</details>
 
   - Now, let's update the `requirements.txt`:
 
     | Template `requirements.txt` | Updated `requirements.txt` |
     | --- | --- |
-    | <img width="550" alt="image" src="https://github.com/user-attachments/assets/239516e0-a4b7-4e38-8c2b-9be12ebb00de"> | <img width="550" alt="image" src="https://github.com/user-attachments/assets/91bd6bd8-ec21-4e1a-ae86-df577d37bcbb">| 
+    | <img width="550" alt="image" src="https://github.com/user-attachments/assets/239516e0-a4b7-4e38-8c2b-9be12ebb00de"> | <img width="550" alt="image" src="https://github.com/user-attachments/assets/91bd6bd8-ec21-4e1a-ae86-df577d37bcbb">|
 
      ```text
       azure-functions
@@ -981,22 +965,16 @@ Within the Storage Account, create a Blob Container to store your PDFs.
 
          <img width="550" alt="image" src="https://github.com/user-attachments/assets/369ecfc7-cc31-403c-a625-bb1f6caa271c">
 
-> [!IMPORTANT]
-If you need further assistance with the code, please click [here to view all the function code](./src/).
+!!! note "Function source code"
+    Review the complete [Function App source code](https://github.com/Cloud2BR-MSFTLearningHub/PDFs-Invoice-Processing-Fapp-DocIntelligence/tree/main/src).
 
-> [!NOTE]
-> Please ensure that all specified roles are assigned to the Function App. The provided example used `System assigned` for the Function App to facilitate the role assignment.
+!!! note "Role assignments"
+    Ensure all required roles are assigned to the Function App. This example uses its system-assigned identity to facilitate role assignment.
 
 ## Step 6: Test the solution
 
-> [!IMPORTANT]
-> Please ensure that the user/system admin responsible for uploading the PDFs to the blob container has the necessary permissions. The error below illustrates what might occur if these roles are missing. <br/> 
-> <img width="550" alt="image" src="https://github.com/user-attachments/assets/d827775a-d419-467e-9b2d-35cb05bc0f8a"> <br/>
-> In that case, go to `Access Control (IAM)`, click on `+ Add`, and `Add role assignment`: <br/>
-> <img width="550" alt="image" src="https://github.com/user-attachments/assets/aa4deff1-b6e1-49ec-9395-831ce2f982f5"> <br/>
-> Search for `Storage Blob Data Contributor`, click `Next`. <br/>
-> <img width="550" alt="image" src="https://github.com/user-attachments/assets/1fd40ef8-53f7-42df-a263-5bc3c80e61ba"> <br/>
-> Then, click on `select members` and search for your user/systen admin. Finally click on `Review + assign`.
+!!! warning "Upload permissions"
+    The user or system identity that uploads PDFs needs the required Blob Storage permissions. In Azure portal, open **Access Control (IAM)**, select **Add role assignment**, and assign **Storage Blob Data Contributor** to the user or system identity.
 
 > Upload sample PDF invoices to the Blob container and verify that data is correctly ingested and stored in Cosmos DB.
 
@@ -1023,10 +1001,3 @@ If you need further assistance with the code, please click [here to view all the
 - Validate that the information was uploaded to the Cosmos DB. Under `Data Explorer`, check your `Database`.
 
    <img width="550" alt="image" src="https://github.com/user-attachments/assets/27309a6d-c654-4c76-bbc1-990a9338973c">
-
-<!-- START BADGE -->
-<div align="center">
-  <img src="https://img.shields.io/badge/Total%20views-1298-limegreen" alt="Total views">
-  <p>Refresh Date: 2025-10-29</p>
-</div>
-<!-- END BADGE -->

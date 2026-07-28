@@ -1,13 +1,5 @@
 # Azure Infrastructure Terraform Template
 
-Costa Rica
-
-[![GitHub](https://img.shields.io/badge/--181717?logo=github&logoColor=ffffff)](https://github.com/) [Cloud2BR OSS - Learning Hub](https://github.com/Cloud2BR-MSFTLearningHub)
-
-Last updated: 2025-06-04
-
-----------
-
 <div align="center">
   <img src="https://github.com/user-attachments/assets/1806405c-9336-4f6c-9e60-4b5509e47a93" alt="Centered Image" style="border: 2px solid #4CAF50; border-radius: 5px; padding: 5px;"/>
 </div>
@@ -16,7 +8,7 @@ Last updated: 2025-06-04
   <img src="https://github.com/user-attachments/assets/5dee65b0-f60c-40be-b449-c6899847841d" alt="Centered Image" style="border: 2px solid #4CAF50; border-radius: 5px; padding: 5px;"/>
 </div>
 
-## Overview 
+## Overview
 
 Templates structure:
 
@@ -36,9 +28,9 @@ Templates structure:
 - terraform.tfvars `(Variable values)`: This file contains the actual values for the variables defined in `variables.tf`. By separating variable definitions and values, you can easily switch between different sets of values for different environments (e.g., development, staging, production) without changing the main configuration files.
 - outputs.tf `(Output values)`: This file defines the output values that Terraform should return after applying the configuration. Outputs are useful for displaying information about the resources created, such as IP addresses, resource IDs, and other important details. They can also be used as inputs for other Terraform configurations or scripts.
 
-## How to execute it 
+## How to execute it
 
-```mermaid 
+```mermaid
 graph TD;
     A[az login] --> B(terraform init)
     B --> C{Terraform provisioning stage}
@@ -47,8 +39,8 @@ graph TD;
     C -->|Delete Resource if needed| F[terraform destroy]
 ```
 
-> [!IMPORTANT]
-> Please modify `terraform.tfvars` with your information, then run the following flow. If you need more visual guidance, please check the video that illustrates the provisioning steps. 
+!!! warning "Review deployment values"
+  Update `terraform.tfvars` with environment-specific values before running the following commands. Review the plan before applying changes.
 
 1. **Login to Azure**: This command logs you into your Azure account. It opens a browser window where you can enter your Azure credentials. Once logged in, you can manage your Azure resources from the command line.
 
@@ -57,7 +49,7 @@ graph TD;
     ```sh
     cd terraform-infrastructure
     ```
-    
+
     ```sh
     az login
     ```
@@ -74,7 +66,7 @@ graph TD;
 
    <img width="550" alt="img" src="https://github.com/user-attachments/assets/a7a32891-ad72-423a-a1fe-bdb50925b546" />
 
-3. **Terraform Provisioning Stage**: 
+3. **Terraform Provisioning Stage**:
 
    - **Review**: Creates an execution plan, showing what actions Terraform will take to achieve the desired state defined in your configuration files. It uses the variable values specified in `terraform.tfvars`.
 
@@ -82,7 +74,7 @@ graph TD;
         terraform plan -var-file terraform.tfvars
         ```
 
-        > At the end, you will see a message in green if everything was executed successfully: 
+        > At the end, you will see a message in green if everything was executed successfully:
 
         <img width="550" alt="Screenshot 2025-03-18 145143" src="https://github.com/user-attachments/assets/4741e863-1ccd-4f2a-a0b8-d5d1964bd890" />
 
@@ -92,23 +84,16 @@ graph TD;
         terraform apply -var-file terraform.tfvars
         ```
 
-        > At the end, you will see a message in green if everything was executed successfully: 
+        > At the end, you will see a message in green if everything was executed successfully:
 
         <img width="550" alt="image" src="https://github.com/user-attachments/assets/2b32b63f-3e9f-46da-a5e9-c39360135251">
 
    - **Remove**: Destroys the infrastructure managed by Terraform. It prompts for confirmation before deleting any resources. It also uses the variable values specified in `terraform.tfvars`.
-    
+
         ```sh
         terraform destroy -var-file terraform.tfvars
         ```
 
-        > At the end, you will see a message in green if everything was executed successfully: 
+        > At the end, you will see a message in green if everything was executed successfully:
 
         <img width="550" alt="image" src="https://github.com/user-attachments/assets/f2089d03-3a3d-431d-b462-8148ef519104">
-
-<!-- START BADGE -->
-<div align="center">
-  <img src="https://img.shields.io/badge/Total%20views-1298-limegreen" alt="Total views">
-  <p>Refresh Date: 2025-10-29</p>
-</div>
-<!-- END BADGE -->
