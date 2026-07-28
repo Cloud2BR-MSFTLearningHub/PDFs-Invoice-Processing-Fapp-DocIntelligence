@@ -25,15 +25,15 @@ flowchart LR
 <details markdown="1">
 <summary><b> More details about it here </b> (Click to expand)</summary>
 
-> - We all `start with scripting`, no matter the language, itâ€™s the first step. `Simple/complex instructions, written line by line`, to get something done
-> - Then comes `machine learning`. At this stage, weâ€™re not reinventing the math, weâ€™re `leveraging powerful packages built on deep statistical and mathematical foundations.` These tools let us `automate smarter processes, like reviewing claims with predictive analytics. Youâ€™re not just coding anymore; youâ€™re building systems that learn and adapt.`
-> - `LLMs`. This is what most people mean when they say `AI.` Think of `yourself as the architect, and the LLM as your strategic engine. You can plug into it via an API, a key, or through integrated services. Itâ€™s not just about automation, itâ€™s about reasoning, understanding, and generating human-like responses.`
-> - And finally, `agents`. These are LLMs with the `ability to act`. They donâ€™t just respond, `they take initiative. They can create code, trigger workflows, make decisions, interact with tools, with other agents. Itâ€™s where intelligence meets execution`
+> - We all `start with scripting`, no matter the language, it's the first step. `Simple/complex instructions, written line by line`, to get something done
+> - Then comes `machine learning`. At this stage, we're not reinventing the math, we're `leveraging powerful packages built on deep statistical and mathematical foundations.` These tools let us `automate smarter processes, like reviewing claims with predictive analytics. You're not just coding anymore; you're building systems that learn and adapt.`
+> - `LLMs`. This is what most people mean when they say `AI.` Think of `yourself as the architect, and the LLM as your strategic engine. You can plug into it via an API, a key, or through integrated services. It's not just about automation, it's about reasoning, understanding, and generating human-like responses.`
+> - And finally, `agents`. These are LLMs with the `ability to act`. They don't just respond, `they take initiative. They can create code, trigger workflows, make decisions, interact with tools, with other agents. It's where intelligence meets execution`
 
 </details>
 
 !!! note "Landing zone"
-    A landing zone is a general `cloud framework that sets up the core structure for all workloads`. Each use case, such as an app, data pipeline, or API, builds on this framework using the same environments (Dev â†’ Test â†’ UAT â†’ Prod) and CI/CD pipelines to move code safely into production. It is general by design, but applied per use case.
+    A landing zone is a general `cloud framework that sets up the core structure for all workloads`. Each use case, such as an app, data pipeline, or API, builds on this framework using the same environments (Dev -> Test -> UAT -> Prod) and CI/CD pipelines to move code safely into production. It is general by design, but applied per use case.
 
 !!! warning "Demo scope"
     This example uses public networking and is intended for demonstration purposes only. Review [Important Considerations for Production Environment](#important-considerations-for-production-environment) before adapting it. The guidance is based on personal experience; for official support, use [Microsoft Sales and Support](https://support.microsoft.com/contactus?ContactUsExperienceEntryPointAssetId=S.HP.SMC-HOME).
@@ -44,7 +44,7 @@ flowchart LR
 - [Power Apps pricing](https://www.microsoft.com/en-us/power-platform/products/power-apps/)
 - [Create a Fabric data agent (preview)](https://learn.microsoft.com/en-us/fabric/data-science/how-to-create-data-agent) `enables users to interact with data stored in lakehouses, warehouses, Power BI semantic models, and KQL databases using natural language queries`. Key prerequisites include having a paid Fabric capacity, enabling specific tenant settings, and ensuring data sources are accessible.
   - To create a data agent, users navigate to their workspace, select the data agent option, and configure it by adding `up to five data sources`. Users can ask questions in plain English, and the system translates these into structured queries (SQL, DAX, KQL) to retrieve data. The document outlines the process for creating, configuring, and sharing the data agent, including providing instructions and example queries to enhance performance.
-  - The data agent operates under the userâ€™s Microsoft Entra ID permissions, ensuring secure access to data. `It does not support complex reasoning or advanced analytics, focusing instead on retrieving structured data based on user queries`. Users can publish their data agent for colleagues to use after testing its performance. We can extend this with [Extend your agent with Model Context Protocol](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp) allows users to connect to existing knowledge servers and data sources, providing access to resources, tools, and predefined prompts for specific tasks.
+    - The data agent operates under the user's Microsoft Entra ID permissions, ensuring secure access to data. `It does not support complex reasoning or advanced analytics, focusing instead on retrieving structured data based on user queries`. Users can publish their data agent for colleagues to use after testing its performance. We can extend this with [Extend your agent with Model Context Protocol](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp) allows users to connect to existing knowledge servers and data sources, providing access to resources, tools, and predefined prompts for specific tasks.
 
       <img width="1898" height="995" alt="image" src="https://github.com/user-attachments/assets/3845e948-71be-4ce2-9eb6-94e52e51acde" />
 
@@ -68,7 +68,7 @@ flowchart LR
     | **Execution (With UI)**      | - Upload files via web interface<br>- Edit system and user prompts<br>- Click "Start Workflow" to trigger pipeline<br>- View success/failure messages and job status                                     |
     | **Monitoring & Troubleshooting** | - Use Log Stream for real-time logs<br>- Use Log Analytics Workspace to query exceptions and performance metrics<br>- Use SSH console in Development Tools to inspect deployment logs and file system |
     | **Pre-Requisites**           | - Azure CLI<br>- Azure Developer CLI (azd)<br>- Node.js 18.x.x<br>- npm 9.x.x<br>- Python 3.11                                                                                                             |
-    | **License**                  | MIT License â€“ Free to use, modify, and distribute with attribution. No warranty provided.                                                                                                                  |
+    | **License**                  | MIT License - Free to use, modify, and distribute with attribution. No warranty provided.                                                                                                                  |
 
     <img width="835" height="535" alt="image" src="https://github.com/user-attachments/assets/61dbac57-f635-4dd6-9292-50e51823a8c4" />
 
@@ -503,9 +503,9 @@ Within the Storage Account, create a Blob Container to store your PDFs.
 
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/16feb31b-2a0e-4060-8e57-c870240a5109">
 
-  - For this example we'll be using the system assigned identity to do that. Under `Identy` within your `Document Intelligence Account`, change the status to `On`, and click on `Save`:
+    - For this example we'll be using the system assigned identity to do that. Under `Identity` within your `Document Intelligence Account`, change the status to `On`, and click on `Save`:
 
-      > A system assigned managed identity is restricted to `one per resource and is tied to the lifecycle of this resource`. `You can grant permissions to the managed identity by using Azure role-based access control (Azure RBAC). The managed identity is authenticated with Microsoft Entra ID, so you donâ€™t have to store any credentials in code`.
+            > A system assigned managed identity is restricted to `one per resource and is tied to the lifecycle of this resource`. `You can grant permissions to the managed identity by using Azure role-based access control (Azure RBAC). The managed identity is authenticated with Microsoft Entra ID, so you don't have to store any credentials in code`.
 
      <img width="550" alt="image" src="https://github.com/user-attachments/assets/4be26e42-b9d4-4f04-ae5e-e8e6babd9366">
 
