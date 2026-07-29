@@ -331,7 +331,7 @@ flowchart LR
    - Enter the Resource Group name (e.g., `RGContosoAIDoc`) and select a region (e.g., `East US 2`). You can add tags if needed.
    - Click **Review + create** and then **Create**.
 
-        <img width="550" alt="image" src="https://github.com/user-attachments/assets/288d05ca-e5e3-47f7-9c0d-3ddb0fffe518">
+    <img width="550" alt="Review and create the Azure resource group" src="https://github.com/user-attachments/assets/288d05ca-e5e3-47f7-9c0d-3ddb0fffe518">
 
 ## Step 2: Set Up Azure Blob Storage for PDF Ingestion
 
