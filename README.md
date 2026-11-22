@@ -32,11 +32,11 @@ flowchart LR
 
 </details>
 
-!!! note "Landing zone"
-    A landing zone is a general `cloud framework that sets up the core structure for all workloads`. Each use case, such as an app, data pipeline, or API, builds on this framework using the same environments (Dev -> Test -> UAT -> Prod) and CI/CD pipelines to move code safely into production. It is general by design, but applied per use case.
+> **Note: Landing zone**
+> A landing zone is a general `cloud framework that sets up the core structure for all workloads`. Each use case, such as an app, data pipeline, or API, builds on this framework using the same environments (Dev -> Test -> UAT -> Prod) and CI/CD pipelines to move code safely into production. It is general by design, but applied per use case.
 
-!!! warning "Demo scope"
-    This example uses public networking and is intended for demonstration purposes only. Review [Important Considerations for Production Environment](#important-considerations-for-production-environment) before adapting it. The guidance is based on personal experience; for official support, use [Microsoft Sales and Support](https://support.microsoft.com/contactus?ContactUsExperienceEntryPointAssetId=S.HP.SMC-HOME).
+> **Warning: Demo scope**
+> This example uses public networking and is intended for demonstration purposes only. Review [Important Considerations for Production Environment](#important-considerations-for-production-environment) before adapting it. The guidance is based on personal experience; for official support, use [Microsoft Sales and Support](https://support.microsoft.com/contactus?ContactUsExperienceEntryPointAssetId=S.HP.SMC-HOME).
 
 <details markdown="1">
 <summary><b>List of References</b> (Click to expand)</summary>
@@ -140,12 +140,12 @@ flowchart LR
 > 2. An Azure Function is triggered by the upload, which calls the Azure Document Intelligence API to analyze the PDFs.  <br/>
 > 3. The extracted data is parsed and subsequently stored in a Cosmos DB database, ensuring a seamless and automated workflow from document upload to data storage.
 
-!!! note "Document Intelligence advantages"
-    For organizations handling large document volumes, Document Intelligence:
-
-    - Uses natural language processing, computer vision, deep learning, and machine learning.
-    - Handles structured, semi-structured, and unstructured documents.
-    - Automates extraction and transformation of data into formats such as JSON or CSV.
+> **Note: Document Intelligence advantages**
+> For organizations handling large document volumes, Document Intelligence:
+>
+> - Uses natural language processing, computer vision, deep learning, and machine learning.
+> - Handles structured, semi-structured, and unstructured documents.
+> - Automates extraction and transformation of data into formats such as JSON or CSV.
 
 <div align="center">
   <img src="https://github.com/user-attachments/assets/21ec5d04-1c9b-4273-ad98-7b46186de78e" alt="Centered Image" style="border: 2px solid #4CAF50; border-radius: 5px; padding: 5px;"/>
@@ -211,20 +211,20 @@ flowchart LR
 | **Custom Models** | - **Training**: You can train custom models using labeled data. This involves uploading a set of documents and manually labeling the fields you want to extract.<br/>- **Model Management**: Manage versions of your custom models, retrain them with new data, and evaluate their performance. |
 | **APIs and SDKs** | - **REST API**: Provides endpoints for analyzing documents, managing models, and retrieving results.<br/>- **SDKs**: Available in multiple languages (e.g., Python, C#, JavaScript) to simplify integration into your applications. |
 
-!!! warning "Networking and access"
-    This example uses public access and a system-assigned managed identity. Review privacy requirements and adjust networking and access controls for your environment.
+> **Warning: Networking and access**
+> This example uses public access and a system-assigned managed identity. Review privacy requirements and adjust networking and access controls for your environment.
 
 ## Function App Hosting Options
 
 > In the context of Azure Function Apps, a `hosting option refers to the plan you choose to run your function app`. This choice affects how your function app is scaled, the resources available to each function app instance, and the support for advanced functionalities like virtual network connectivity and container support.
 
-!!! tip "Hosting option terms"
-    - `Scale to Zero`: Whether the service can automatically scale to zero instances while idle.
-    - `Scale Behavior`: How the service scales, such as `event-driven`, `dedicated`, or `containerized`.
-    - `Virtual Networking`: Support for secure virtual-network integration.
-    - `Dedicated Compute & Reserved Cold Start`: Availability of always-on compute to reduce cold starts.
-    - `Max Scale Out (Instances)`: The maximum number of instances that can run.
-    - `Example AI Use Cases`: Workloads for which the hosting plan is well suited.
+> **Tip: Hosting option terms**
+> - `Scale to Zero`: Whether the service can automatically scale to zero instances while idle.
+> - `Scale Behavior`: How the service scales, such as `event-driven`, `dedicated`, or `containerized`.
+> - `Virtual Networking`: Support for secure virtual-network integration.
+> - `Dedicated Compute & Reserved Cold Start`: Availability of always-on compute to reduce cold starts.
+> - `Max Scale Out (Instances)`: The maximum number of instances that can run.
+> - `Example AI Use Cases`: Workloads for which the hosting plan is well suited.
 
 <details markdown="1">
 <summary><strong>Flex Consumption</strong></summary>
@@ -310,7 +310,7 @@ flowchart LR
 
 - If you're choosing the `Infrastructure via Azure Portal`, please start [here with Set Up Your Azure Environment](#step-1-set-up-your-azure-environment) section.
 - If you're choosing the `Infrastructure via Terraform` approach:
-    1. Please follow the [Terraform guide](deployment/terraform.md) to deploy the necessary Azure resources for the workshop.
+    1. Please follow the [Terraform guide](https://cloud2br-msftlearninghub.github.io/PDFs-Invoice-Processing-Fapp-DocIntelligence/deployment/terraform/) to deploy the necessary Azure resources for the workshop.
     2. Next, follow each [section](#step-1-set-up-your-azure-environment) to understand the process, as this method `skips the creation of each resource` manually. Proceed with the configuration from [Configure/Validate the Environment variables](#configurevalidate-the-environment-variables).
 
 ## Step 1: Set Up Your Azure Environment
@@ -571,8 +571,8 @@ Within the Storage Account, create a Blob Container to store your PDFs.
 
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/002620d0-4040-4289-ad56-3e5d4d6ff3c7">
 
-!!! note "Managed identity and RBAC"
-    This example uses a system-assigned managed identity for role-based access control (RBAC).
+> **Note: Managed identity and RBAC**
+> This example uses a system-assigned managed identity for role-based access control (RBAC).
 
 - Please assign the `Storage Blob Data Contributor` and `Storage File Data SMB Share Contributor` roles to the `Function App` within the `Storage Account` related to the runtime (the one created with the function app).
 
@@ -965,16 +965,16 @@ def BlobTriggerContosoPDFInvoicesDocIntelligence(myblob: func.InputStream):
 
          <img width="550" alt="image" src="https://github.com/user-attachments/assets/369ecfc7-cc31-403c-a625-bb1f6caa271c">
 
-!!! note "Function source code"
-    Review the complete [Function App source code](https://github.com/Cloud2BR-MSFTLearningHub/PDFs-Invoice-Processing-Fapp-DocIntelligence/tree/main/src).
+> **Note: Function source code**
+> Review the complete [Function App source code](https://github.com/Cloud2BR-MSFTLearningHub/PDFs-Invoice-Processing-Fapp-DocIntelligence/tree/main/src).
 
-!!! note "Role assignments"
-    Ensure all required roles are assigned to the Function App. This example uses its system-assigned identity to facilitate role assignment.
+> **Note: Role assignments**
+> Ensure all required roles are assigned to the Function App. This example uses its system-assigned identity to facilitate role assignment.
 
 ## Step 6: Test the solution
 
-!!! warning "Upload permissions"
-    The user or system identity that uploads PDFs needs the required Blob Storage permissions. In Azure portal, open **Access Control (IAM)**, select **Add role assignment**, and assign **Storage Blob Data Contributor** to the user or system identity.
+> **Warning: Upload permissions**
+> The user or system identity that uploads PDFs needs the required Blob Storage permissions. In Azure portal, open **Access Control (IAM)**, select **Add role assignment**, and assign **Storage Blob Data Contributor** to the user or system identity.
 
 > Upload sample PDF invoices to the Blob container and verify that data is correctly ingested and stored in Cosmos DB.
 
